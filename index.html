@@ -391,7 +391,7 @@ function render(){
   if(mode===0)v=daysLeft;else if(mode===1)v=Math.ceil(left/3600000);else if(mode===2)v=Math.ceil(daysLeft/7);else v=Math.ceil(daysLeft/30.44);
   $('num').textContent=v.toLocaleString('ru-RU');$('unit').textContent=left===0?'Миша дома! 🎉':plural(v,U[mode])+' '+(v%10===1&&v%100!==11?'остался':'осталось');
   var d=Math.floor(left/DAY),h=Math.floor(left%DAY/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
-  $('tick').textContent=d+' д  '+pad(h)+' ч  '+pad(m)+' м  '+pad(s)+' с';renderTree(passed,total);renderHumor(daysLeft);checkAchievements(passed,total);renderChecklistNudge(daysLeft);renderImportantNudge();updateHomeWidget();
+  $('tick').textContent=d+' д  '+pad(h)+' ч  '+pad(m)+' м  '+pad(s)+' с';renderTree(passed,total);renderHumorPhrase(daysLeft);checkAchievements(passed,total);renderChecklistNudge(daysLeft);renderImportantNudge();updateHomeWidget();
   $('sPassed').textContent=passed;$('sTotal').textContent=total;$('sWeeks').textContent=Math.ceil(daysLeft/7);$('sWeeksL').textContent=plural(Math.ceil(daysLeft/7),['неделя','недели','недель'])+' осталось';
   var g=$('grid');if(g.dataset.k!==S.start+S.end+passed){g.dataset.k=S.start+S.end+passed;var h2='';if(total<=800){for(var i=0;i<total;i++)h2+='<u class="'+(i<passed?'on':i===passed?'now':'')+'"></u>'}g.innerHTML=h2}
 }
