@@ -16,9 +16,19 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Install stable debug signing key
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$DEBUG_KEYSTORE_BASE64" || { echo "Add the DEBUG_KEYSTORE_BASE64 repository secret before building."; exit 1; }
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/.android"
+          printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
+          chmod 600 "$HOME/.android/debug.keystore"
       - run: mkdir -p www && cp index.html www/index.html
       - run: npm install
       - run: npx cap add android
+      - run: node scripts/install-android-widget.mjs
       - run: npx cap sync android
       - run: chmod +x gradlew && ./gradlew assembleDebug
         working-directory: android
