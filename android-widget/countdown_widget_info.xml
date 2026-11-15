@@ -1,0 +1,2 @@
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="180dp" android:minHeight="160dp" android:updatePeriodMillis="1800000" android:initialLayout="@layout/countdown_widget" android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" android:description="@string/widget_description"/>
