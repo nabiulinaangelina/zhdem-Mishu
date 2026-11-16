@@ -100,6 +100,12 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
 #moodCanvas{display:block;width:100%;height:auto;background:rgba(0,0,0,.24);border-radius:12px;margin-top:12px}.moodLegend{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:8px;color:var(--dim);font-size:.8rem}.moodLegend span{display:flex;align-items:center;gap:6px}.moodLegend i{display:inline-block;width:10px;height:10px;border-radius:3px}
 .bingoGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.bingoCell{min-height:60px;padding:4px;border:1px solid var(--line);border-radius:8px;background:rgba(243,239,226,.07);color:var(--ink);font:inherit;font-size:.66rem;line-height:1.15;overflow-wrap:anywhere;cursor:pointer}.bingoCell.done{background:rgba(232,184,74,.28);border-color:var(--accent);color:var(--ink)}.bingoCell.free{color:var(--accent);font-weight:500}.bingoAwards{margin-top:12px;color:var(--accent);line-height:1.5}.bingoStatus{min-height:2em;margin-top:12px;color:var(--accent);line-height:1.4}
 .moodModal{position:fixed;inset:0;z-index:24;display:none;align-items:center;justify-content:center;background:rgba(8,10,4,.78);padding:20px}.moodModal .box{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:22px;width:100%;max-width:400px}
+#firstRunModal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(8,10,4,.82);padding:20px}
+#firstRunModal.open{display:flex}
+#firstRunModal .box{width:100%;max-width:440px;max-height:calc(100dvh - 40px);overflow-y:auto;background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:22px}
+#firstRunModal h2{font-weight:500;font-size:1.6rem}
+#firstRunModal p{margin-top:6px;color:var(--dim);line-height:1.4}
+#firstRunMsg{min-height:1.2em;color:var(--accent)!important;font-size:.85rem}
 .modal.open{display:flex!important}
 @media(max-height:700px){main{padding-top:12px}.hero{min-height:190px}.num{font-size:clamp(5rem,30vw,8rem)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -356,6 +362,21 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </nav>
 </main>
 
+<div id="firstRunModal" role="dialog" aria-modal="true" aria-labelledby="firstRunTitle">
+  <div class="box">
+    <h2 id="firstRunTitle">Как зовут парня?</h2>
+    <p>Укажи имя и даты службы — приложение настроит отсчёт.</p>
+    <label for="firstRunWho">Имя парня</label>
+    <input type="text" id="firstRunWho" maxlength="24" autocomplete="name" placeholder="Например, Миша">
+    <label for="firstRunStart">Начало службы</label>
+    <input type="date" id="firstRunStart">
+    <label for="firstRunEnd">Дата возвращения</label>
+    <input type="date" id="firstRunEnd">
+    <p id="firstRunMsg" role="status"></p>
+    <button class="b main" id="firstRunContinue">Продолжить</button>
+  </div>
+</div>
+
 <div id="adjM" role="dialog" aria-modal="true" aria-labelledby="adjT">
   <div class="box">
     <h2 id="adjT" style="font-weight:500"></h2>
@@ -434,7 +455,7 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
 
 <script>
 (function(){
-var K='zhdem-mishu-v1',DAY=86400000,mode=0,first=false,dbPromise=null,dailyAdjPending=false,treeRenderKey='',homeWidgetRenderKey='',armyToastTimer=0;
+var K='zhdem-mishu-v1',DAY=86400000,mode=0,first=false,dbPromise=null,dailyAdjPending=false,initialAdjPrompt=false,treeRenderKey='',homeWidgetRenderKey='',armyToastTimer=0;
 var calMonthDate=new Date(),moodMonthDate=new Date(),selectedDate=iso(new Date()),pendingCalBlobs=[],pendingCalUrls=[],calDisplayUrls=[],removedCalPhotoIds=[],pendingAudioBlob=null,pendingAudioUrl='',calAudioUrl='',calRemoveAudio=false,audioRecorder=null,audioStream=null,audioChunks=[],recordingDate='',widgetPlugin=null,widgetLastPayload='',capsuleRunning=false,capsuleUrls={};
 var bgVideoUrl='',audioUrl='',playingId='',cropImage=null,cropSourceUrl='',cropZoomValue=1,cropBaseScale=1,cropX=0,cropY=0,cropDrag=null,cropDone=null;
 calMonthDate.setDate(1);moodMonthDate.setDate(1);
@@ -443,7 +464,7 @@ function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m
 function parse(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2])}
 function $(i){return document.getElementById(i)}
 function load(){try{var r=localStorage.getItem(K);if(r){var o=JSON.parse(r);for(var k in o)S[k]=o[k]}else{first=true}}catch(e){first=true}if(!Array.isArray(S.words))S.words=[];if(!Array.isArray(S.tracks))S.tracks=[];if(!S.calendar||typeof S.calendar!=='object')S.calendar={};if(!Array.isArray(S.moods))S.moods=[];if(!S.futureLetter||typeof S.futureLetter!=='object')S.futureLetter={text:'',rule:'demob',openedAt:''};if(!Array.isArray(S.bingo))S.bingo=[];if(!S.bingoAwards||typeof S.bingoAwards!=='object')S.bingoAwards={};if(!S.achievements||typeof S.achievements!=='object')S.achievements={};if(!Array.isArray(S.checklist))S.checklist=[];if(!Array.isArray(S.importantDates))S.importantDates=[];if(!Array.isArray(S.capsules))S.capsules=[];if(!Array.isArray(S.homeWidgets))S.homeWidgets=['armyTerm','dailyGuess','pet','nextDate'];if(!S.pet||typeof S.pet!=='object')S.pet={lastFedDate:'',daysFed:0,streak:0,playCount:0,happiness:60};if(!S.dailyGuess||typeof S.dailyGuess!=='object')S.dailyGuess={date:'',choice:'',reveal:'',actual:''};if(typeof S.armyTermShownDate!=='string')S.armyTermShownDate='';if(typeof S.journalTitle!=='string')S.journalTitle='';if(typeof S.journalDedication!=='string')S.journalDedication='';if(typeof S.photoUploads!=='number'){S.photoUploads=S.photo?1:0;Object.keys(S.calendar).forEach(function(date){if(S.calendar[date]&&S.calendar[date].imageId)S.photoUploads++})}}
-function migratePersonalDefaults(){var changed=false;if(S.name==='Ждём Мишу'||S.name==='Ждём Мишу 2'||S.name==='Ждём парня'){S.name='Жду парня';changed=true}if(S.who==='Миша'){S.who='парень';changed=true}(Array.isArray(S.words)?S.words:[]).forEach(function(item){if(item&&item.who==='Миша'){item.who='парень';changed=true}});(Array.isArray(S.importantDates)?S.importantDates:[]).forEach(function(item){if(item&&item.title==='День рождения Миши'){item.title='День рождения парня';changed=true}});if(changed)store()}
+function migratePersonalDefaults(){var changed=false;if(['Ждём Мишу','Ждём Мишу 2','Ждем Мишу','Ждем Мишу 2','Ждём парня'].indexOf(S.name)>=0){S.name='Жду парня';changed=true}if(S.who==='Миша'){S.who='парень';changed=true}(Array.isArray(S.words)?S.words:[]).forEach(function(item){if(item&&item.who==='Миша'){item.who='парень';changed=true}});(Array.isArray(S.importantDates)?S.importantDates:[]).forEach(function(item){if(item&&item.title==='День рождения Миши'){item.title='День рождения парня';changed=true}});if(changed)store()}
 function renderPersonalizedHeadings(){var who=String(S.who||'парень').trim()||'парень',heading='Чем занят '+who+'?';$('dailyGuessTitle').textContent=heading;$('dailyGuessCardTitle').textContent=heading;$('dailyGuessIntro').textContent='Утренняя игра-прогноз. Приложение не знает, чем '+who+' занят на самом деле: вечером покажет шуточный ответ, а если он написал — ты сможешь сохранить его настоящий ответ.'}
 function store(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}}
 function calendarImageIds(entry){if(!entry)return[];var ids=Array.isArray(entry.imageIds)?entry.imageIds.slice():entry.imageId?[entry.imageId]:[];return ids.filter(Boolean).slice(0,3)}
@@ -540,6 +561,10 @@ function achievementMetrics(passed,total){var entries=Object.keys(S.calendar||{}
 function checkAchievements(passed,total){var metrics=achievementMetrics(passed,total),changed=false;ACHIEVEMENTS.forEach(function(item){if(!S.achievements[item.id]&&metrics[item.metric]>=item.goal){S.achievements[item.id]={at:Date.now()};changed=true}});if(changed){store();$('achievementPreview').textContent='Открыто бейджей: '+ACHIEVEMENTS.filter(function(item){return !!S.achievements[item.id]}).length+' из '+ACHIEVEMENTS.length}}
 function renderAchievements(){var now=new Date(),passed=Math.min(Math.max(0,Math.floor((now-parse(S.start))/DAY)),Math.max(1,Math.round((parse(S.end)-parse(S.start))/DAY))),total=Math.max(1,Math.round((parse(S.end)-parse(S.start))/DAY));checkAchievements(passed,total);var metrics=achievementMetrics(passed,total),unlocked=0,grid=$('achievementGrid');grid.textContent='';ACHIEVEMENTS.forEach(function(item){var value=metrics[item.metric],yes=!!S.achievements[item.id];if(yes)unlocked++;var row=document.createElement('div');row.className='achievement'+(yes?' unlocked':' locked');var icon=document.createElement('span');icon.className='achievementIcon';icon.textContent=yes?item.icon:'🔒';var copy=document.createElement('span'),title=document.createElement('b'),description=document.createElement('small'),progress=document.createElement('span');title.textContent=item.title;description.textContent=item.description;copy.appendChild(title);copy.appendChild(description);progress.className='achievementProgress';progress.textContent=yes?'Получено':Math.min(value,item.goal)+'/'+item.goal;row.appendChild(icon);row.appendChild(copy);row.appendChild(progress);grid.appendChild(row)});$('achievementSummary').textContent='Открыто: '+unlocked+' из '+ACHIEVEMENTS.length+' · все отметки сохраняются на этом телефоне';$('achievementPreview').textContent='Открыто бейджей: '+unlocked+' из '+ACHIEVEMENTS.length}
 function pad(n){return n<10?'0'+n:''+n}
+function openFirstRun(){ $('firstRunWho').value='';$('firstRunStart').value=S.start;$('firstRunEnd').value=S.end;$('firstRunMsg').textContent='';$('firstRunModal').classList.add('open');setTimeout(function(){$('firstRunWho').focus()},80) }
+function showInitialAdjective(){dailyAdjPending=true;initialAdjPrompt=true;openAdj(true)}
+function completeFirstRun(){var who=$('firstRunWho').value.trim(),start=$('firstRunStart').value,end=$('firstRunEnd').value;if(!who){$('firstRunMsg').textContent='Напиши имя парня.';return}if(!start||!end){$('firstRunMsg').textContent='Выбери начало службы и дату возвращения.';return}if(parse(end)<=parse(start)){$('firstRunMsg').textContent='Дата возвращения должна быть позже начала службы.';return}S.name='Жду парня';S.who=who;S.start=start;S.end=end;S.lastAdjPrompt=iso(new Date());S.setupPendingAdj=true;store();render();renderCard();first=false;$('firstRunModal').classList.remove('open');showInitialAdjective()}
+$('firstRunContinue').onclick=completeFirstRun;$('firstRunWho').onkeydown=function(e){if(e.key==='Enter')completeFirstRun()};$('firstRunStart').onchange=function(){var start=this.value,end=$('firstRunEnd').value;if(start&&(!end||parse(end)<=parse(start))){var next=parse(start);next.setDate(next.getDate()+365);$('firstRunEnd').value=iso(next)}};
 function openSheet(){renderWords();$('name').value=S.name;$('who').value=S.who;$('start').value=S.start;$('end').value=S.end;$('msg').textContent='';$('sheet').classList.add('open')}
 $('open').onclick=openSheet;
 $('save').onclick=function(){var s=$('start').value,e=$('end').value;if(!s||!e){$('msg').textContent='Укажите обе даты.';return}if(parse(e)<=parse(s)){$('msg').textContent='Конец должен быть позже начала.';return}S.name=$('name').value.trim()||'Жду парня';S.who=$('who').value.trim()||'парень';S.start=s;S.end=e;store();render();renderCard();$('sheet').classList.remove('open');first=false;setTimeout(runDailyPrompts,350)};
@@ -559,10 +584,10 @@ function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;r
 function renderCard(){var w=S.who||'парень',ph=$('cPhoto');ph.style.backgroundImage=S.photo?'url('+S.photo+')':'';ph.textContent=S.photo?'':'📷';if(!S.adj){$('cHead').textContent='Какой '+w+'?';$('cText').textContent='Введите одно прилагательное — и получите характеристику.';$('cWord').textContent='Охарактеризовать';$('cAgain').hidden=true;return}var t=T[(hash(S.adj)+(S.v||0))%T.length];$('cHead').textContent=w+' — '+S.adj;$('cText').textContent=t.replace(/\{n\}/g,w).replace(/\{a\}/g,S.adj).replace(/\{A\}/g,cap(S.adj));$('cWord').textContent='Изменить слово';$('cAgain').hidden=false}
 function openAdj(daily){$('adjT').textContent='Каким вы видите '+(S.who||'парня')+'?';$('adj').value=daily?'':(S.adj||'');$('adjMsg').textContent='';$('adjM').classList.add('open');setTimeout(function(){$('adj').focus()},50)}
 function maybeDailyQuestion(){var today=iso(new Date());if(S.lastAdjPrompt===today)return false;S.lastAdjPrompt=today;store();dailyAdjPending=true;openAdj(true);return true}
-function runDailyPrompts(){if(first||$('adjM').classList.contains('open')||$('moodModal').classList.contains('open')||$('sheet').classList.contains('open'))return;if(!maybeDailyQuestion())maybeDailyMood()}
-function closeAdj(){var wasDaily=dailyAdjPending;dailyAdjPending=false;$('adjM').classList.remove('open');if(wasDaily)setTimeout(maybeDailyMood,250)}
+function runDailyPrompts(){if(first||$('firstRunModal').classList.contains('open')||$('adjM').classList.contains('open')||$('moodModal').classList.contains('open')||$('sheet').classList.contains('open'))return;if(!maybeDailyQuestion())maybeDailyMood()}
+function closeAdj(){var wasDaily=dailyAdjPending,wasInitial=initialAdjPrompt;dailyAdjPending=false;initialAdjPrompt=false;$('adjM').classList.remove('open');if(wasInitial){S.setupPendingAdj=false;store()}if(wasDaily&&!wasInitial)setTimeout(maybeDailyMood,250)}
 function normWord(v){return v.trim().toLocaleLowerCase('ru-RU').normalize('NFC')}
-function okAdj(){var v=normWord($('adj').value);if(!v||/\s/.test(v)){$('adjMsg').textContent='Введите одно слово без пробелов.';return}if((S.words||[]).some(function(r){return normWord(r.word)===v})){$('adjMsg').textContent='Это слово уже вводили. Попробуйте другое.';return}S.adj=v;S.v=0;logWord(v);renderCard();closeAdj();showArmyTermToast()}
+function okAdj(){var v=normWord($('adj').value);if(!v||/\s/.test(v)){$('adjMsg').textContent='Введите одно слово без пробелов.';return}if((S.words||[]).some(function(r){return normWord(r.word)===v})){$('adjMsg').textContent='Это слово уже вводили. Попробуйте другое.';return}var wasInitial=initialAdjPrompt;S.adj=v;S.v=0;logWord(v);renderCard();closeAdj();if(!wasInitial)showArmyTermToast()}
 $('cWord').onclick=function(){openAdj(false)};$('adjLater').onclick=closeAdj;$('adjOk').onclick=okAdj;$('cAgain').onclick=function(){S.v=(S.v||0)+1;store();renderCard()};$('adj').onkeydown=function(e){if(e.key==='Enter')okAdj()};
 function openCrop(file,done){var url=URL.createObjectURL(file),im=new Image();im.onload=function(){cropImage=im;cropSourceUrl=url;cropDone=done;cropZoomValue=1;cropBaseScale=Math.max(320/im.width,320/im.height);cropX=(320-im.width*cropBaseScale)/2;cropY=(320-im.height*cropBaseScale)/2;$('cropZoom').value='1';$('cropM').classList.add('open');drawCrop()};im.onerror=function(){URL.revokeObjectURL(url);$('msg').textContent='Не удалось открыть картинку.'};im.src=url}
 function drawCrop(){if(!cropImage)return;var c=$('cropCanvas'),ctx=c.getContext('2d'),w=c.width,h=c.height,scale=cropBaseScale*cropZoomValue,dw=cropImage.width*scale,dh=cropImage.height*scale;cropX=Math.max(w-dw,Math.min(0,cropX));cropY=Math.max(h-dh,Math.min(0,cropY));ctx.clearRect(0,0,w,h);ctx.drawImage(cropImage,cropX,cropY,dw,dh)}
@@ -653,7 +678,7 @@ $('petPlay').onclick=function(){ensurePetDaily();S.pet.playCount=(S.pet.playCoun
 $('guessActualSave').onclick=function(){ensureDailyGuess();S.dailyGuess.actual=$('guessActual').value.trim();store();renderDailyGuess();homeWidgetRenderKey='';renderHomeWidgets()};
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&!first){runDailyPrompts();generateMissingWeeklyCapsules()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAdj();hideArmyTermToast();$('wM').classList.remove('open');$('importM').classList.remove('open');$('moodModal').classList.remove('open');closeCrop()}});
-load();migratePersonalDefaults();normalizeCalendarPhotoData();ensurePetDaily();ensureDailyGuess();render();renderCard();renderCalendar();renderTracks();renderHistory();renderBgVideo();renderLetter();renderMood();renderBingo();renderAchievements();renderChecklist();renderImportantDates();renderCapsules();renderArmyDictionary();renderHomeWidgetSettings();renderDailyGuess();renderPet();setInterval(render,1000);setInterval(function(){if($('dailyGuessTab').classList.contains('active'))renderDailyGuess()},60000);if(first)openSheet();else setTimeout(runDailyPrompts,500);setTimeout(generateMissingWeeklyCapsules,1800);scheduleWeeklyCapsuleCheck();
+load();migratePersonalDefaults();normalizeCalendarPhotoData();ensurePetDaily();ensureDailyGuess();render();renderCard();renderCalendar();renderTracks();renderHistory();renderBgVideo();renderLetter();renderMood();renderBingo();renderAchievements();renderChecklist();renderImportantDates();renderCapsules();renderArmyDictionary();renderHomeWidgetSettings();renderDailyGuess();renderPet();setInterval(render,1000);setInterval(function(){if($('dailyGuessTab').classList.contains('active'))renderDailyGuess()},60000);if(first)openFirstRun();else if(S.setupPendingAdj)showInitialAdjective();else setTimeout(runDailyPrompts,500);setTimeout(generateMissingWeeklyCapsules,1800);scheduleWeeklyCapsuleCheck();
 })();
 </script>
 </body>
