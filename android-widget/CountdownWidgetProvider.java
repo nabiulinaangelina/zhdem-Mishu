@@ -35,17 +35,20 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
         SharedPreferences preferences = context.getSharedPreferences(
             "countdown_widget", Context.MODE_PRIVATE
         );
+        String name = preferences.getString("name", "Жду парня");
         String end = preferences.getString("end", "");
-        String who = preferences.getString("who", "Миша");
+        String who = preferences.getString("who", "парень");
+        if ("Миша".equals(who)) who = "парень";
         String adjective = preferences.getString("adjective", "");
         long daysLeft = daysUntil(end);
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.countdown_widget);
+        views.setTextViewText(R.id.widget_title, name);
         if (daysLeft < 0) {
             views.setTextViewText(R.id.widget_days, "Открой приложение");
             views.setTextViewText(R.id.widget_subtitle, "чтобы настроить дату встречи");
         } else if (daysLeft == 0) {
-            views.setTextViewText(R.id.widget_days, "Миша дома! 🎉");
+            views.setTextViewText(R.id.widget_days, capitalize(who) + " дома! 🎉");
             views.setTextViewText(R.id.widget_subtitle, "время обниматься");
         } else {
             views.setTextViewText(R.id.widget_days, daysLeft + " " + dayWord(daysLeft));
@@ -70,6 +73,12 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
             views.setOnClickPendingIntent(R.id.widget_root, pendingIntent);
         }
         manager.updateAppWidget(widgetId, views);
+    }
+
+    private static String capitalize(String value) {
+        if (value == null || value.trim().isEmpty()) return "Парень";
+        String trimmed = value.trim();
+        return trimmed.substring(0, 1).toUpperCase(new Locale("ru", "RU")) + trimmed.substring(1);
     }
 
     private static String dayWord(long days) {
