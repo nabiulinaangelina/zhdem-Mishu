@@ -28,9 +28,8 @@ jobs:
       - run: mkdir -p www && cp index.html www/index.html
       - run: npm install
       - run: npx cap add android
-      - run: node scripts/install-android-widget.mjs
-      - run: node scripts/set-android-app-name.mjs
       - run: npx cap sync android
+      - run: node scripts/install-android-widget.mjs
       - run: chmod +x gradlew && ./gradlew assembleDebug
         working-directory: android
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk zhdu-parnya.apk
