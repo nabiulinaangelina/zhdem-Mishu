@@ -1,4 +1,4 @@
-package com.zhdemmishu.app2;
+package com.zhduparnya.app;
 
 import android.content.Context;
 import android.content.SharedPreferences;
