@@ -3,7 +3,14 @@ import path from 'node:path';
 
 const root = process.cwd();
 const androidRoot = path.join(root, 'android');
-const appId = JSON.parse(fs.readFileSync(path.join(root, 'capacitor.config.json'), 'utf8')).appId;
+const config = JSON.parse(fs.readFileSync(path.join(root, 'capacitor.config.json'), 'utf8'));
+const appId = config.appId;
+const appName = config.appName;
+const appNameXml = String(appName || 'Жду парня')
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;');
+const appNameAttribute = appNameXml.replaceAll('"', '&quot;');
 const app = path.join(androidRoot, 'app', 'src', 'main');
 const javaDir = path.join(app, 'java', ...appId.split('.'));
 
@@ -74,5 +81,65 @@ if (!manifest.includes('CountdownWidgetProvider')) {
   if (!manifest.includes('</application>')) throw new Error('В AndroidManifest.xml не найден закрывающий тег application.');
   manifest = manifest.replace('</application>', `${receiver}    </application>`);
 }
+
+const applicationTag = manifest.match(/<application\b[^>]*>/);
+if (!applicationTag) throw new Error('В AndroidManifest.xml не найден тег application.');
+function setLiteralAndroidLabel(tag) {
+  return tag
+    .replace(/\s+android:label=(?:"[^"]*"|'[^']*')/, '')
+    .replace(/>$/, ` android:label="${appNameAttribute}">`);
+}
+const updatedApplicationTag = setLiteralAndroidLabel(applicationTag[0]);
+manifest = manifest.replace(applicationTag[0], updatedApplicationTag);
+
+const launcherActivity = [...manifest.matchAll(/<activity\b[^>]*>[\s\S]*?<\/activity>/g)]
+  .map((match) => match[0])
+  .find((block) => {
+    const openingTag = block.match(/<activity\b[^>]*>/)?.[0] || '';
+    return /android:name\s*=\s*["'][^"']*\.MainActivity["']/.test(openingTag)
+      && /android\.intent\.action\.MAIN/.test(block)
+      && /android\.intent\.category\.LAUNCHER/.test(block);
+  });
+if (!launcherActivity) {
+  throw new Error('Не найдена MainActivity с фильтром MAIN/LAUNCHER в AndroidManifest.xml.');
+}
+const launcherActivityTag = launcherActivity.match(/<activity\b[^>]*>/)[0];
+const updatedLauncherActivity = launcherActivity.replace(
+  launcherActivityTag,
+  setLiteralAndroidLabel(launcherActivityTag),
+);
+manifest = manifest.replace(launcherActivity, updatedLauncherActivity);
 fs.writeFileSync(manifestPath, manifest);
-console.log('Подключён Android-виджет и разрешение на запись аудиооткрыток.');
+
+const valuesRoot = path.join(app, 'res');
+fs.mkdirSync(path.join(valuesRoot, 'values'), { recursive: true });
+const valuesDirectories = fs.readdirSync(valuesRoot, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && /^values(?:-|$)/.test(entry.name))
+  .map((entry) => path.join(valuesRoot, entry.name));
+const baseStringsPath = path.join(valuesRoot, 'values', 'strings.xml');
+if (!valuesDirectories.includes(path.join(valuesRoot, 'values'))) {
+  valuesDirectories.push(path.join(valuesRoot, 'values'));
+}
+const displayNameStrings = [
+  { name: 'app_name', value: `<string name="app_name">${appNameXml}</string>` },
+  { name: 'title_activity_main', value: `<string name="title_activity_main">${appNameXml}</string>` },
+];
+for (const directory of valuesDirectories) {
+  const stringsPath = path.join(directory, 'strings.xml');
+  if (!fs.existsSync(stringsPath) && stringsPath !== baseStringsPath) continue;
+  let strings = fs.existsSync(stringsPath)
+    ? fs.readFileSync(stringsPath, 'utf8')
+    : '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n</resources>\n';
+  for (const { name, value } of displayNameStrings) {
+    const existingString = new RegExp(`<string\\s+name="${name}"[^>]*>[\\s\\S]*?<\\/string>`);
+    if (existingString.test(strings)) {
+      strings = strings.replace(existingString, value);
+    } else if (strings.includes('</resources>')) {
+      strings = strings.replace('</resources>', `    ${value}\n</resources>`);
+    } else {
+      throw new Error(`В ${stringsPath} не найден тег resources.`);
+    }
+  }
+  fs.writeFileSync(stringsPath, strings);
+}
+console.log(`Подключён виджет; application и launcher activity: ${config.appName || 'Жду парня'}.`);
