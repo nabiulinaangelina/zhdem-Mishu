@@ -14,6 +14,7 @@ public class CountdownWidgetPlugin extends Plugin {
     public void update(PluginCall call) {
         String start = call.getString("start");
         String end = call.getString("end");
+        String name = call.getString("name");
         String who = call.getString("who");
         String adjective = call.getString("adjective");
 
@@ -22,9 +23,10 @@ public class CountdownWidgetPlugin extends Plugin {
             "countdown_widget", Context.MODE_PRIVATE
         );
         preferences.edit()
+            .putString("name", name == null ? "Жду парня" : name)
             .putString("start", start == null ? "" : start)
             .putString("end", end == null ? "" : end)
-            .putString("who", who == null ? "Миша" : who)
+            .putString("who", who == null ? "парень" : who)
             .putString("adjective", adjective == null ? "" : adjective)
             .apply();
 
