@@ -29,16 +29,17 @@ jobs:
       - run: npm install
       - run: npx cap add android
       - run: node scripts/install-android-widget.mjs
+      - run: node scripts/set-android-app-name.mjs
       - run: npx cap sync android
       - run: chmod +x gradlew && ./gradlew assembleDebug
         working-directory: android
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk zhdem-mishu.apk
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk zhdu-parnya.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: zhdem-mishu-apk
-          path: zhdem-mishu.apk
+          name: zhdu-parnya-apk
+          path: zhdu-parnya.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Ждём Мишу, сборка ${{ github.run_number }}
-          files: zhdem-mishu.apk
+          name: Жду парня, сборка ${{ github.run_number }}
+          files: zhdu-parnya.apk
