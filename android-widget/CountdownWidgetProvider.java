@@ -1,4 +1,4 @@
-package com.zhdemmishu.app2;
+package com.zhduparnya.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -38,7 +38,6 @@ public class CountdownWidgetProvider extends AppWidgetProvider {
         String name = preferences.getString("name", "Жду парня");
         String end = preferences.getString("end", "");
         String who = preferences.getString("who", "парень");
-        if ("Миша".equals(who)) who = "парень";
         String adjective = preferences.getString("adjective", "");
         long daysLeft = daysUntil(end);
 
