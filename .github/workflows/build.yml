@@ -25,7 +25,7 @@ jobs:
           mkdir -p "$HOME/.android"
           printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
           chmod 600 "$HOME/.android/debug.keystore"
-      - run: mkdir -p www && cp index.html www/index.html
+      - run: mkdir -p www/vendor && cp index.html www/index.html && cp vendor/fix-webm-duration.js www/vendor/fix-webm-duration.js
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
