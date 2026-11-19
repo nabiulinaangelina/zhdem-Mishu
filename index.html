@@ -180,7 +180,7 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="historyTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>История слов</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>История слов</h2></div>
     <div class="panel"><div id="historySummary" style="color:var(--dim);margin-bottom:10px"></div><div id="historyRows"></div>
       <div class="actionRow"><button class="b" id="historyExport">Скачать CSV</button><button class="b" id="historyWords">Все слова</button></div>
       <button class="b" id="historyImport" style="margin-top:10px;width:100%">Перенести историю из старой версии</button>
@@ -208,7 +208,7 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="homeWidgetsTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Главный экран</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Главный экран</h2></div>
     <div class="panel">
       <p style="color:var(--dim);line-height:1.45;margin-bottom:12px">Выбери карточки, которыми хочешь пользоваться чаще. Календарь и музыку можно открыть отдельными вкладками внизу.</p>
       <div id="homeWidgetSettings" class="widgetSettingsList"></div>
@@ -216,13 +216,13 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="armyDictionaryTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Армейский словарь</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Армейский словарь</h2></div>
     <div class="panel"><p id="armyTermToday" class="journalNote"></p></div>
     <div id="armyDictionaryList" class="armyDictionary"></div>
   </section>
 
   <section id="dailyGuessTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2 id="dailyGuessTitle">Чем занят парень?</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2 id="dailyGuessTitle">Чем занят парень?</h2></div>
     <div class="panel">
       <p id="dailyGuessIntro" style="color:var(--dim);line-height:1.45">Утренняя игра-прогноз. Приложение не знает, чем парень занят на самом деле: вечером покажет шуточный ответ, а если он написал — ты сможешь сохранить его настоящий ответ.</p>
       <h3 style="font-weight:500;margin-top:12px">Как думаешь, что он сейчас делает?</h3>
@@ -238,12 +238,12 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="petTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Армейский тамагочи</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Армейский тамагочи</h2></div>
     <div class="panel petHero"><div id="petEmoji" class="petEmoji">🐣</div><h3 id="petStage" style="font-weight:500"></h3><p id="petDescription" class="petStats"></p><p id="petStatus" class="journalNote"></p><button id="petPlay" class="b main">Поиграть</button><p id="petMessage" class="hint" role="status"></p></div>
   </section>
 
   <section id="giftJournalTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Журнал для встречи</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Журнал для встречи</h2></div>
     <div class="panel">
       <p class="journalNote">Собери отдельный интерактивный HTML-журнал из календарных записей, фото, аудио, музыки и письма. Его можно переслать файлом, открыть в браузере или распечатать в PDF.</p>
       <label for="journalTitle">Название журнала</label><input type="text" id="journalTitle" maxlength="100" placeholder="Наш альбом ожидания">
@@ -256,12 +256,12 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="achievementsTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Сундук достижений</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Сундук достижений</h2></div>
     <div class="panel"><p id="achievementSummary" style="color:var(--dim);margin-bottom:12px"></p><div id="achievementGrid" class="achievementGrid"></div></div>
   </section>
 
   <section id="checklistTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Чек-лист к дембелю</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Чек-лист к дембелю</h2></div>
     <div class="panel">
       <p style="color:var(--dim);line-height:1.4">Добавь дела к встрече и, если нужно, срок. Ближайший незакрытый пункт появится на главном экране.</p>
       <label for="taskTitleInput">Что нужно сделать</label><input type="text" id="taskTitleInput" maxlength="120" placeholder="Например: приготовить любимый пирог">
@@ -273,7 +273,7 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="importantDatesTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Важные даты</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Важные даты</h2></div>
     <div class="panel">
       <p style="color:var(--dim);line-height:1.4">Добавь дни рождения, годовщины, присягу и любые ваши даты. Для повторяющихся событий включи ежегодный повтор.</p>
       <label for="eventType">Быстрый выбор</label>
@@ -288,7 +288,7 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="widgetInfoTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Виджет ожидания</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Виджет ожидания</h2></div>
     <div class="panel">
       <p style="line-height:1.5">Виджет показывает дни до встречи и последнее прилагательное. Чтобы добавить его на экран телефона, удерживай пустое место на главном экране, выбери «Виджеты», найди «Жду парня» и перетащи виджет на экран.</p>
       <p style="color:var(--dim);line-height:1.5;margin-top:10px">Виджет обновляется вместе с приложением и периодически в фоне. Данные остаются на этом телефоне.</p>
@@ -296,7 +296,7 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="archiveTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Капсула времени</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Капсула времени</h2></div>
     <div class="panel">
       <p style="color:var(--dim);line-height:1.45">После завершения недели приложение собирает фотографии и календарные записи в короткое видео. Готовые капсулы остаются здесь. Если приложение было закрыто, сборка продолжится при следующем открытии.</p>
       <p id="capsuleStatus" class="capsuleStatus" role="status"></p>
@@ -305,7 +305,7 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="futureLetterTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Письмо в будущее</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Письмо в будущее</h2></div>
     <div id="letterLocked" class="panel" hidden>
       <p id="letterLockText" class="letterLock"></p>
       <button id="letterUnlock" class="b main" hidden>Открыть письмо</button>
@@ -328,7 +328,7 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="moodTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Мысли</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Мысли</h2></div>
     <div class="panel">
       <h3 style="font-weight:500">Как ты сегодня?</h3>
       <p id="moodTodayText" style="color:var(--dim);margin-top:4px"></p>
@@ -344,7 +344,7 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   </section>
 
   <section id="bingoTab" class="tab">
-    <div class="subTitle"><button class="mini" data-tab="moreTab">‹ Ещё</button><h2>Бинго ожидания</h2></div>
+    <div class="subTitle"><button class="mini" data-back>‹ Назад</button><h2>Бинго ожидания</h2></div>
     <div class="panel">
       <p style="color:var(--dim);line-height:1.4;margin-bottom:12px">Это карточка событий ожидания. Когда событие случилось — нажми на его клетку: она подсветится. Нажми ещё раз, чтобы снять отметку. Центр уже отмечен. Собери 5 клеток подряд по горизонтали, вертикали или диагонали — получишь бейдж и секретное сообщение.</p>
       <div id="bingoGrid" class="bingoGrid"></div>
@@ -453,10 +453,11 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   <button class="b main" id="save">Готово</button>
 </section>
 
+<script src="vendor/fix-webm-duration.js"></script>
 <script>
 (function(){
 var K='zhdu-parnya-v1',DAY=86400000,mode=0,first=false,dbPromise=null,dailyAdjPending=false,initialAdjPrompt=false,treeRenderKey='',homeWidgetRenderKey='',armyToastTimer=0;
-var calMonthDate=new Date(),moodMonthDate=new Date(),selectedDate=iso(new Date()),pendingCalBlobs=[],pendingCalUrls=[],calDisplayUrls=[],removedCalPhotoIds=[],pendingAudioBlob=null,pendingAudioUrl='',calAudioUrl='',calRemoveAudio=false,audioRecorder=null,audioStream=null,audioChunks=[],recordingDate='',widgetPlugin=null,widgetLastPayload='',capsuleRunning=false,capsuleUrls={};
+var calMonthDate=new Date(),moodMonthDate=new Date(),selectedDate=iso(new Date()),pendingCalBlobs=[],pendingCalUrls=[],calDisplayUrls=[],removedCalPhotoIds=[],pendingAudioBlob=null,pendingAudioUrl='',calAudioUrl='',calRemoveAudio=false,audioRecorder=null,audioStream=null,audioChunks=[],audioRecordingStartedAt=0,recordingDate='',widgetPlugin=null,widgetLastPayload='',capsuleRunning=false,capsuleUrls={},currentTab='homeTab',tabHistory=[],dailyPromptTimer=0;
 var bgVideoUrl='',audioUrl='',playingId='',cropImage=null,cropSourceUrl='',cropZoomValue=1,cropBaseScale=1,cropX=0,cropY=0,cropDrag=null,cropDone=null;
 calMonthDate.setDate(1);moodMonthDate.setDate(1);
 var S={name:'Жду парня',start:iso(new Date()),end:iso(new Date(Date.now()+365*DAY)),bg:'',bgVideo:'',who:'парень',adj:'',photo:'',v:0,words:[],calendar:{},tracks:[],lastAdjPrompt:'',lastMoodPrompt:'',moods:[],futureLetter:{text:'',rule:'demob',openedAt:''},bingo:[],bingoAwards:{},achievements:{},photoUploads:0,checklist:[],importantDates:[],capsules:[],homeWidgets:['armyTerm','dailyGuess','pet','nextDate'],armyTermShownDate:'',pet:{lastFedDate:'',daysFed:0,streak:0,playCount:0,happiness:60},dailyGuess:{date:'',choice:'',reveal:'',actual:''},journalTitle:'',journalDedication:''};
@@ -563,7 +564,7 @@ function renderAchievements(){var progress=serviceProgress(new Date()),passed=pr
 function pad(n){return n<10?'0'+n:''+n}
 function openFirstRun(){ $('firstRunWho').value='';$('firstRunStart').value=S.start;$('firstRunEnd').value=S.end;$('firstRunMsg').textContent='';$('firstRunModal').classList.add('open');setTimeout(function(){$('firstRunWho').focus()},80) }
 function showInitialAdjective(){dailyAdjPending=true;initialAdjPrompt=true;openAdj(true)}
-function completeFirstRun(){var who=$('firstRunWho').value.trim(),start=$('firstRunStart').value,end=$('firstRunEnd').value;if(!who){$('firstRunMsg').textContent='Напиши имя парня.';return}if(!start||!end){$('firstRunMsg').textContent='Выбери начало службы и дату возвращения.';return}if(parse(end)<=parse(start)){$('firstRunMsg').textContent='Дата возвращения должна быть позже начала службы.';return}S.name='Жду парня';S.who=who;S.start=start;S.end=end;S.lastAdjPrompt=iso(new Date());S.setupPendingAdj=true;store();render();renderCard();first=false;$('firstRunModal').classList.remove('open');showInitialAdjective()}
+function completeFirstRun(){var who=$('firstRunWho').value.trim(),start=$('firstRunStart').value,end=$('firstRunEnd').value;if(!who){$('firstRunMsg').textContent='Напиши имя парня.';return}if(!start||!end){$('firstRunMsg').textContent='Выбери начало службы и дату возвращения.';return}if(parse(end)<=parse(start)){$('firstRunMsg').textContent='Дата возвращения должна быть позже начала службы.';return}S.name='Жду парня';S.who=who;S.start=start;S.end=end;S.setupPendingAdj=true;store();render();renderCard();first=false;$('firstRunModal').classList.remove('open');showInitialAdjective()}
 $('firstRunContinue').onclick=completeFirstRun;$('firstRunWho').onkeydown=function(e){if(e.key==='Enter')completeFirstRun()};$('firstRunStart').onchange=function(){var start=this.value,end=$('firstRunEnd').value;if(start&&(!end||parse(end)<=parse(start))){var next=parse(start);next.setDate(next.getDate()+365);$('firstRunEnd').value=iso(next)}};
 function openSheet(){renderWords();$('name').value=S.name;$('who').value=S.who;$('start').value=S.start;$('end').value=S.end;$('msg').textContent='';$('sheet').classList.add('open')}
 $('open').onclick=openSheet;
@@ -583,9 +584,10 @@ var T=['{n} — {a} человек. Просто факт, без вариант
 function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function renderCard(){var w=S.who||'парень',ph=$('cPhoto');ph.style.backgroundImage=S.photo?'url('+S.photo+')':'';ph.textContent=S.photo?'':'📷';if(!S.adj){$('cHead').textContent='Какой '+w+'?';$('cText').textContent='Введите одно прилагательное — и получите характеристику.';$('cWord').textContent='Охарактеризовать';$('cAgain').hidden=true;return}var t=T[(hash(S.adj)+(S.v||0))%T.length];$('cHead').textContent=w+' — '+S.adj;$('cText').textContent=t.replace(/\{n\}/g,w).replace(/\{a\}/g,S.adj).replace(/\{A\}/g,cap(S.adj));$('cWord').textContent='Изменить слово';$('cAgain').hidden=false}
 function openAdj(daily){$('adjT').textContent=(cap(String(S.who||'парень').trim()||'парень'))+', он какой?..';$('adj').value=daily?'':(S.adj||'');$('adjMsg').textContent='';$('adjM').classList.add('open');setTimeout(function(){$('adj').focus()},50)}
-function maybeDailyQuestion(){var today=iso(new Date());if(S.lastAdjPrompt===today)return false;S.lastAdjPrompt=today;store();dailyAdjPending=true;openAdj(true);return true}
+function maybeDailyQuestion(){var today=iso(new Date());if(S.lastAdjPrompt===today)return false;dailyAdjPending=true;openAdj(true);return true}
 function runDailyPrompts(){if(first||$('firstRunModal').classList.contains('open')||$('adjM').classList.contains('open')||$('moodModal').classList.contains('open')||$('sheet').classList.contains('open'))return;if(!maybeDailyQuestion())maybeDailyMood()}
-function closeAdj(){var wasDaily=dailyAdjPending,wasInitial=initialAdjPrompt;dailyAdjPending=false;initialAdjPrompt=false;$('adjM').classList.remove('open');if(wasInitial){S.setupPendingAdj=false;store()}if(wasDaily&&!wasInitial)setTimeout(maybeDailyMood,250)}
+function scheduleDailyPrompts(){if(dailyPromptTimer)clearTimeout(dailyPromptTimer);dailyPromptTimer=setTimeout(function(){dailyPromptTimer=0;runDailyPrompts()},350)}
+function closeAdj(){var wasDaily=dailyAdjPending,wasInitial=initialAdjPrompt;dailyAdjPending=false;initialAdjPrompt=false;$('adjM').classList.remove('open');if(wasDaily)S.lastAdjPrompt=iso(new Date());if(wasInitial)S.setupPendingAdj=false;if(wasDaily||wasInitial)store();if(wasDaily&&!wasInitial)setTimeout(maybeDailyMood,250)}
 function normWord(v){return v.trim().toLocaleLowerCase('ru-RU').normalize('NFC')}
 function okAdj(){var v=normWord($('adj').value);if(!v||/\s/.test(v)){$('adjMsg').textContent='Введите одно слово без пробелов.';return}if((S.words||[]).some(function(r){return normWord(r.word)===v})){$('adjMsg').textContent='Это слово уже вводили. Попробуйте другое.';return}var wasInitial=initialAdjPrompt;S.adj=v;S.v=0;logWord(v);renderCard();closeAdj();if(!wasInitial)showArmyTermToast()}
 $('cWord').onclick=function(){openAdj(false)};$('adjLater').onclick=closeAdj;$('adjOk').onclick=okAdj;$('cAgain').onclick=function(){S.v=(S.v||0)+1;store();renderCard()};$('adj').onkeydown=function(e){if(e.key==='Enter')okAdj()};
@@ -613,7 +615,48 @@ function renderCalPhotos(date,entry){var box=$('calPhotos');calDisplayUrls.forEa
 function clearCalAudio(){if(calAudioUrl){URL.revokeObjectURL(calAudioUrl);calAudioUrl=''}$('calAudio').pause();$('calAudio').removeAttribute('src');$('calAudio').load();$('calAudio').hidden=true}
 function showCalAudio(blob){clearCalAudio();if(!blob)return;calAudioUrl=URL.createObjectURL(blob);$('calAudio').src=calAudioUrl;$('calAudio').hidden=false}
 function setCalendarNavDisabled(disabled){document.querySelectorAll('#calGrid button,#calPrev,#calNext').forEach(function(button){button.disabled=disabled})}
-function startAudioRecording(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$('calAudioMsg').textContent='Запись аудио недоступна в этом браузере.';return}recordingDate=selectedDate;setCalendarNavDisabled(true);$('calAudioMsg').textContent='Запрашиваю доступ к микрофону…';navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){audioStream=stream;audioChunks=[];try{audioRecorder=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(function(track){track.stop()});audioStream=null;setCalendarNavDisabled(false);$('calAudioMsg').textContent='Не удалось начать запись.';return}audioRecorder.ondataavailable=function(event){if(event.data&&event.data.size)audioChunks.push(event.data)};audioRecorder.onerror=function(){$('calAudioMsg').textContent='Ошибка записи. Проверь разрешение на микрофон.'};audioRecorder.onstop=function(){var blob=new Blob(audioChunks,{type:audioRecorder&&audioRecorder.mimeType||'audio/webm'});if(audioStream){audioStream.getTracks().forEach(function(track){track.stop()});audioStream=null}audioRecorder=null;audioChunks=[];setCalendarNavDisabled(false);$('calRecord').textContent='Записать аудиооткрытку';if(blob.size&&selectedDate===recordingDate){pendingAudioBlob=blob;calRemoveAudio=false;showCalAudio(blob);$('calRemoveAudio').hidden=false;$('calAudioMsg').textContent='Запись готова. Нажми «Сохранить запись», чтобы прикрепить её к '+shortDate(recordingDate)+'.'}else $('calAudioMsg').textContent='Запись не сохранена.'};audioRecorder.start();$('calRecord').textContent='Остановить запись';$('calAudioMsg').textContent='Идёт запись голоса. Нажми кнопку, когда закончишь.';setCalendarNavDisabled(true)}).catch(function(){setCalendarNavDisabled(false);$('calAudioMsg').textContent='Нет доступа к микрофону. Разреши его в настройках приложения и попробуй снова.'})}
+function startAudioRecording(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$('calAudioMsg').textContent='Запись аудио недоступна в этом браузере.';return}
+  recordingDate=selectedDate;
+  setCalendarNavDisabled(true);
+  $('calAudioMsg').textContent='Запрашиваю доступ к микрофону…';
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    audioStream=stream;
+    audioChunks=[];
+    try{audioRecorder=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(function(track){track.stop()});audioStream=null;setCalendarNavDisabled(false);$('calAudioMsg').textContent='Не удалось начать запись.';return}
+    audioRecorder.ondataavailable=function(event){if(event.data&&event.data.size)audioChunks.push(event.data)};
+    audioRecorder.onerror=function(){$('calAudioMsg').textContent='Ошибка записи. Проверь разрешение на микрофон.'};
+    audioRecorder.onstop=function(){
+      var recorder=audioRecorder;
+      var mimeType=recorder&&recorder.mimeType||'audio/webm';
+      var rawBlob=new Blob(audioChunks,{type:mimeType});
+      var durationMs=audioRecordingStartedAt?Math.max(1,performance.now()-audioRecordingStartedAt):1;
+      if(audioStream){audioStream.getTracks().forEach(function(track){track.stop()});audioStream=null}
+      audioRecorder=null;
+      audioChunks=[];
+      audioRecordingStartedAt=0;
+      $('calRecord').textContent='Записать аудиооткрытку';
+      function finishRecording(blob){
+        setCalendarNavDisabled(false);
+        if(blob&&blob.size&&selectedDate===recordingDate){
+          pendingAudioBlob=blob;
+          calRemoveAudio=false;
+          showCalAudio(blob);
+          $('calRemoveAudio').hidden=false;
+          $('calAudioMsg').textContent='Запись готова. Нажми «Сохранить запись», чтобы прикрепить её к '+shortDate(recordingDate)+'.';
+        }else $('calAudioMsg').textContent='Запись не сохранена.';
+      }
+      if(rawBlob.size&&/webm/i.test(mimeType)&&typeof window.ysFixWebmDuration==='function'){
+        $('calAudioMsg').textContent='Подготавливаю запись…';
+        Promise.resolve().then(function(){return window.ysFixWebmDuration(rawBlob,durationMs,{logger:false})}).then(finishRecording).catch(function(){finishRecording(rawBlob)});
+      }else finishRecording(rawBlob);
+    };
+    audioRecorder.start();
+    audioRecordingStartedAt=performance.now();
+    $('calRecord').textContent='Остановить запись';
+    $('calAudioMsg').textContent='Идёт запись голоса. Нажми кнопку, когда закончишь.';
+  }).catch(function(){setCalendarNavDisabled(false);$('calAudioMsg').textContent='Нет доступа к микрофону. Разреши его в настройках приложения и попробуй снова.'})
+}
 function renderCalendarEditor(){var date=selectedDate,entry=S.calendar[date]||{};$('calDateTitle').textContent=shortDate(date);$('calText').value=entry.text||'';$('calMsg').textContent='';$('calAudioMsg').textContent='Запись голоса сохранится на этом телефоне вместе с датой.';pendingCalBlobs=[];removedCalPhotoIds=[];pendingAudioBlob=null;calRemoveAudio=false;clearCalPreview();if(pendingAudioUrl){URL.revokeObjectURL(pendingAudioUrl);pendingAudioUrl=''}clearCalAudio();renderCalPhotos(date,entry);$('calRemoveAudio').hidden=!entry.audioId;if(entry.audioId){dbGet(entry.audioId).then(function(item){if(selectedDate===date&&!pendingAudioBlob&&item&&item.blob)showCalAudio(item.blob)}).catch(function(){})}}
 function renderCalendar(){var y=calMonthDate.getFullYear(),m=calMonthDate.getMonth(),grid=$('calGrid');$('calMonth').textContent=calMonthDate.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});grid.textContent='';var start=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();for(var z=0;z<start;z++){var blank=document.createElement('span');grid.appendChild(blank)}for(var d=1;d<=days;d++){var date=iso(new Date(y,m,d)),b=document.createElement('button');b.type='button';b.className='day'+(date===selectedDate?' selected':'')+(S.calendar[date]&&(S.calendar[date].text||S.calendar[date].imageId||S.calendar[date].audioId)?' hasEntry':'');b.textContent=d;b.setAttribute('aria-label',shortDate(date));b.onclick=(function(day){return function(){selectedDate=day;renderCalendar()}})(date);grid.appendChild(b)}renderCalendarEditor()}
 $('calPrev').onclick=function(){calMonthDate.setMonth(calMonthDate.getMonth()-1);renderCalendar()};$('calNext').onclick=function(){calMonthDate.setMonth(calMonthDate.getMonth()+1);renderCalendar()};$('calPick').onclick=function(){$('calFile').click()};
@@ -670,13 +713,15 @@ function revokeCapsuleUrls(){Object.keys(capsuleUrls).forEach(function(id){URL.r
 function renderCapsules(){var list=$('capsuleList');revokeCapsuleUrls();list.textContent='';var items=(S.capsules||[]).slice().sort(function(a,b){return b.weekStart.localeCompare(a.weekStart)});if(!items.length){var empty=document.createElement('p');empty.style.color='var(--dim)';empty.textContent=capsuleRunning?'Собираю первую недельную капсулу…':'Готовых капсул пока нет. Они появятся после полной недели с записями в календаре.';list.appendChild(empty)}items.forEach(function(item){var card=document.createElement('article'),title=document.createElement('h3'),meta=document.createElement('p'),video=document.createElement('video'),row=document.createElement('div'),download=document.createElement('button'),remove=document.createElement('button');card.className='capsuleCard';title.textContent='Неделя '+formatDate(item.weekStart)+' — '+formatDate(item.weekEnd);meta.className='capsuleMeta';meta.textContent=(item.entryCount||0)+' записей · '+(item.photoCount||0)+' фото · видео без звука';video.className='capsuleVideo';video.controls=true;video.playsInline=true;video.setAttribute('aria-label','Видео капсулы за неделю '+formatDate(item.weekStart));row.className='actionRow';download.type='button';download.className='b';download.textContent='Скачать видео';download.onclick=function(){dbGet(item.mediaId).then(function(media){if(media&&media.blob)downloadBlob(media.blob,'capsula-'+item.weekStart+'.webm')})};remove.type='button';remove.className='b';remove.textContent='Удалить';remove.onclick=function(){if(!window.confirm('Удалить капсулу за эту неделю?'))return;dbDelete(item.mediaId).catch(function(){});S.capsules=S.capsules.filter(function(other){return other.id!==item.id});store();renderCapsules()};row.appendChild(download);row.appendChild(remove);card.appendChild(title);card.appendChild(meta);card.appendChild(video);card.appendChild(row);list.appendChild(card);dbGet(item.mediaId).then(function(media){if(media&&media.blob&&video.isConnected){var url=URL.createObjectURL(media.blob);capsuleUrls[item.id]=url;video.src=url}}).catch(function(){})});if(!capsuleRunning&&items.length)$('capsuleStatus').textContent='Архив хранится только на этом телефоне.'}
 function generateMissingWeeklyCapsules(){if(capsuleRunning||document.hidden)return;if($('adjM').classList.contains('open')||$('moodModal').classList.contains('open')||$('sheet').classList.contains('open')){setTimeout(generateMissingWeeklyCapsules,2500);return}var canvas=document.createElement('canvas');if(!window.MediaRecorder||!canvas.captureStream){if(S.calendar&&Object.keys(S.calendar).length)$('capsuleStatus').textContent='Автосборка видео недоступна в этом браузере.';return}var group=capsuleGroups()[0];if(!group)return;capsuleRunning=true;$('capsuleStatus').textContent='Собираю капсулу за '+formatDate(group.weekStart)+' — '+formatDate(group.weekEnd)+'…';recordCapsuleVideo(group).then(function(blob){var id=newId();return dbPut({id:id,blob:blob,name:'capsula-'+group.weekStart+'.webm',type:blob.type||'video/webm'}).then(function(){S.capsules.filter(function(c){return c.weekStart===group.weekStart}).forEach(function(c){dbDelete(c.mediaId).catch(function(){})});S.capsules=S.capsules.filter(function(c){return c.weekStart!==group.weekStart});S.capsules.push({id:id,mediaId:id,weekStart:group.weekStart,weekEnd:group.weekEnd,signature:capsuleSignature(group.scenes),entryCount:group.scenes.length,photoCount:group.scenes.filter(function(scene){return !!scene.entry.imageId}).length,createdAt:Date.now()});store();capsuleRunning=false;$('capsuleStatus').textContent='Капсула готова — её можно посмотреть или скачать.';renderCapsules();setTimeout(generateMissingWeeklyCapsules,800)})}).catch(function(error){capsuleRunning=false;$('capsuleStatus').textContent=error&&error.message?error.message:'Не удалось собрать капсулу.';renderCapsules()})}
 function scheduleWeeklyCapsuleCheck(){var now=new Date(),next=parse(capsuleWeekStart(iso(now)));next.setDate(next.getDate()+7);next.setHours(0,0,5,0);setTimeout(function(){generateMissingWeeklyCapsules();scheduleWeeklyCapsuleCheck()},Math.max(1000,next-now))}
-function rootTab(id){return ['historyTab','achievementsTab','checklistTab','importantDatesTab','widgetInfoTab','archiveTab','futureLetterTab','moodTab','bingoTab','homeWidgetsTab','armyDictionaryTab','dailyGuessTab','petTab','giftJournalTab'].indexOf(id)>=0?'moreTab':id}
-function activateTab(id){document.querySelectorAll('.tab').forEach(function(el){el.classList.toggle('active',el.id===id)});document.querySelectorAll('.tabs button').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-tab')===rootTab(id))});$('main').scrollTop=0;if(id==='calendarTab')renderCalendar();if(id==='musicTab')renderTracks();if(id==='historyTab')renderHistory();if(id==='achievementsTab')renderAchievements();if(id==='checklistTab')renderChecklist();if(id==='importantDatesTab')renderImportantDates();if(id==='archiveTab')renderCapsules();if(id==='futureLetterTab')renderLetter();if(id==='moodTab')renderMood();if(id==='bingoTab')renderBingo();if(id==='homeWidgetsTab')renderHomeWidgetSettings();if(id==='armyDictionaryTab')renderArmyDictionary();if(id==='dailyGuessTab')renderDailyGuess();if(id==='petTab')renderPet();if(id==='giftJournalTab'){$('journalTitle').value=S.journalTitle||'';$('journalDedication').value=S.journalDedication||''}}
-document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){activateTab(b.getAttribute('data-tab'))}});
+function rootTab(id){var roots=['homeTab','calendarTab','musicTab','moreTab'];if(roots.indexOf(id)>=0)return id;for(var i=tabHistory.length-1;i>=0;i--)if(roots.indexOf(tabHistory[i])>=0)return tabHistory[i];return 'moreTab'}
+function activateTab(id,fromHistory){if(!id)return;if(currentTab!==id){if(!fromHistory)tabHistory.push(currentTab);currentTab=id}document.querySelectorAll('.tab').forEach(function(el){el.classList.toggle('active',el.id===id)});document.querySelectorAll('.tabs button').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-tab')===rootTab(id))});$('main').scrollTop=0;if(id==='calendarTab')renderCalendar();if(id==='musicTab')renderTracks();if(id==='historyTab')renderHistory();if(id==='achievementsTab')renderAchievements();if(id==='checklistTab')renderChecklist();if(id==='importantDatesTab')renderImportantDates();if(id==='archiveTab')renderCapsules();if(id==='futureLetterTab')renderLetter();if(id==='moodTab')renderMood();if(id==='bingoTab')renderBingo();if(id==='homeWidgetsTab')renderHomeWidgetSettings();if(id==='armyDictionaryTab')renderArmyDictionary();if(id==='dailyGuessTab')renderDailyGuess();if(id==='petTab')renderPet();if(id==='giftJournalTab'){$('journalTitle').value=S.journalTitle||'';$('journalDedication').value=S.journalDedication||''}}
+function goBack(){var target=tabHistory.pop();if(!target)target=rootTab(currentTab)==='moreTab'?'moreTab':'homeTab';activateTab(target,true)}
+document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){var target=b.getAttribute('data-tab');if(b.closest('.tabs')){tabHistory=[];activateTab(target,true)}else activateTab(target)}});
+document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=goBack});
 $('armyToastClose').onclick=hideArmyTermToast;$('armyToast').querySelector('[data-tab]').onclick=function(){hideArmyTermToast();activateTab('armyDictionaryTab')};
 $('petPlay').onclick=function(){ensurePetDaily();S.pet.playCount=(S.pet.playCount||0)+1;S.pet.happiness=Math.min(100,(S.pet.happiness||0)+8);store();$('petMessage').textContent='Поиграли! Питомец стал веселее 🐾';renderPet();homeWidgetRenderKey='';renderHomeWidgets()};
 $('guessActualSave').onclick=function(){ensureDailyGuess();S.dailyGuess.actual=$('guessActual').value.trim();store();renderDailyGuess();homeWidgetRenderKey='';renderHomeWidgets()};
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&!first){runDailyPrompts();generateMissingWeeklyCapsules()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!first){scheduleDailyPrompts();generateMissingWeeklyCapsules()}});window.addEventListener('focus',function(){if(!first)scheduleDailyPrompts()});window.addEventListener('pageshow',function(){if(!first)scheduleDailyPrompts()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAdj();hideArmyTermToast();$('wM').classList.remove('open');$('importM').classList.remove('open');$('moodModal').classList.remove('open');closeCrop()}});
 load();normalizeCalendarPhotoData();ensurePetDaily();ensureDailyGuess();render();renderCard();renderCalendar();renderTracks();renderHistory();renderBgVideo();renderLetter();renderMood();renderBingo();renderAchievements();renderChecklist();renderImportantDates();renderCapsules();renderArmyDictionary();renderHomeWidgetSettings();renderDailyGuess();renderPet();setInterval(render,1000);setInterval(function(){if($('dailyGuessTab').classList.contains('active'))renderDailyGuess()},60000);if(first)openFirstRun();else if(S.setupPendingAdj)showInitialAdjective();else setTimeout(runDailyPrompts,500);setTimeout(generateMissingWeeklyCapsules,1800);scheduleWeeklyCapsuleCheck();
 })();
