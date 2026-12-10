@@ -19,7 +19,7 @@ if (!fs.existsSync(path.join(app, 'AndroidManifest.xml'))) {
 }
 
 fs.mkdirSync(javaDir, { recursive: true });
-for (const file of ['CountdownWidgetPlugin.java', 'CountdownWidgetProvider.java']) {
+for (const file of ['CountdownWidgetPlugin.java', 'CountdownWidgetProvider.java', 'MediaExportPlugin.java']) {
   fs.copyFileSync(path.join(root, 'android-widget', file), path.join(javaDir, file));
 }
 
@@ -44,6 +44,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(CountdownWidgetPlugin.class);
+        registerPlugin(MediaExportPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
@@ -142,4 +143,4 @@ for (const directory of valuesDirectories) {
   }
   fs.writeFileSync(stringsPath, strings);
 }
-console.log(`Подключён виджет; application и launcher activity: ${config.appName || 'Жду парня'}.`);
+console.log(`Подключены виджет и экспорт файлов; application и launcher activity: ${config.appName || 'Жду парня'}.`);
