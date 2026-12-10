@@ -40,6 +40,10 @@ h1{font-weight:700;font-size:1.6rem;letter-spacing:.02em}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
 .stats div{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .stats b{display:block;font-weight:500;font-size:1.5rem}
+.stats b.heartTrigger{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.stats b.heartTrigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.heartBurst{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-50%);font:48px/1 sans-serif;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45));animation:heartFly 1.15s ease-out forwards}
+@keyframes heartFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.3)}23%{transform:translate(-50%,-50%) scale(.92)}34%{transform:translate(-50%,-50%) scale(1.2)}55%{opacity:1;transform:translate(-50%,-105%) scale(1)}100%{opacity:0;transform:translate(-50%,-210%) scale(.72)}}
+@media(prefers-reduced-motion:reduce){.heartBurst{animation-duration:.65s}}
 .stats span{font-size:.8rem;color:var(--dim)}
 .hint{font-size:.75rem;color:var(--dim);text-align:center;margin-top:8px}
 .treeCard{background:rgba(0,0,0,.34);border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0}.treeMeta{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.86rem;color:var(--dim)}.treeMeta b{font-size:1rem;font-weight:500;color:var(--accent)}#treeSvg{display:block;width:100%;height:auto;max-height:230px;margin:2px auto}.humorPhrase{text-align:center;color:var(--ink);font-size:1rem;line-height:1.35;padding:0 4px 4px}
@@ -132,9 +136,9 @@ textarea{display:block;width:100%;min-height:110px;resize:vertical;padding:11px 
   <button id="prepReminder" class="reminderCard" data-tab="checklistTab" hidden></button>
   <div id="importantNudge" class="reminderCard reminderCarousel" hidden><button type="button" id="importantPrev" class="reminderArrow" aria-label="Предыдущая важная дата">‹</button><button type="button" id="importantNudgeText" class="reminderOpen" data-tab="importantDatesTab"><span id="importantNudgeLabel"></span><small id="importantCounter" class="reminderCounter"></small></button><button type="button" id="importantNext" class="reminderArrow" aria-label="Следующая важная дата">›</button></div>
   <div class="stats">
-    <div><b id="sPassed">0</b><span>дней прошло</span></div>
+    <div><b id="sPassed" class="heartTrigger" role="button" tabindex="0" aria-label="Дней прошло. Коснись для сердечка">0</b><span>дней прошло</span></div>
     <div><b id="sTotal">0</b><span>дней всего</span></div>
-    <div><b id="sDaysLeft">0</b><span id="sDaysLeftL">дней осталось</span></div>
+    <div><b id="sDaysLeft" class="heartTrigger" role="button" tabindex="0" aria-label="Дней осталось. Коснись для сердечка">0</b><span id="sDaysLeftL">дней осталось</span></div>
   </div>
   <div class="card">
     <button class="ph" id="cPhoto" aria-label="Сменить фото"></button>
@@ -493,7 +497,7 @@ function render(){
   $('num').textContent=v.toLocaleString('ru-RU');$('unit').textContent=left===0?cap(String(S.who||'парень'))+' дома! 🎉':plural(v,U[mode])+' '+(v%10===1&&v%100!==11?'остался':'осталось');
   var d=Math.floor(left/DAY),h=Math.floor(left%DAY/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
   $('tick').textContent=d+' д  '+pad(h)+' ч  '+pad(m)+' м  '+pad(s)+' с';renderTree(passed,total,progress.percent);renderHumorPhrase(daysLeft);checkAchievements(passed,total);renderChecklistNudge(daysLeft);renderImportantNudge();updateHomeWidget();renderHomeWidgets();
-  $('sPassed').textContent=passed;$('sTotal').textContent=total;$('sDaysLeft').textContent=daysLeft;$('sDaysLeftL').textContent=plural(daysLeft,['день','дня','дней'])+' осталось';
+  $('sPassed').textContent=passed;$('sPassed').setAttribute('aria-label',passed+' '+plural(passed,['день','дня','дней'])+' прошло. Коснись для сердечка');$('sTotal').textContent=total;$('sDaysLeft').textContent=daysLeft;$('sDaysLeft').setAttribute('aria-label',daysLeft+' '+plural(daysLeft,['день','дня','дней'])+' осталось. Коснись для сердечка');$('sDaysLeftL').textContent=plural(daysLeft,['день','дня','дней'])+' осталось';
 }
 function dayOrdinal(value){var p=value.split('-');return Math.floor(Date.UTC(+p[0],+p[1]-1,+p[2])/DAY)}
 function serviceProgress(now){var current=now||new Date(),start=dayOrdinal(S.start),end=dayOrdinal(S.end),today=dayOrdinal(iso(current)),total=Math.max(1,end-start),startAt=parse(S.start).getTime(),endAt=parse(S.end).getTime(),span=endAt-startAt,percent=span>0?Math.min(100,Math.max(0,(current.getTime()-startAt)/span*100)):(current.getTime()>=endAt?100:0);return{total:total,passed:Math.min(total,Math.max(0,today-start)),percent:percent}}
@@ -588,6 +592,8 @@ function openSheet(){renderWords();$('name').value=S.name;$('who').value=S.who;$
 $('open').onclick=openSheet;
 $('save').onclick=function(){var s=$('start').value,e=$('end').value;if(!s||!e){$('msg').textContent='Укажите обе даты.';return}if(parse(e)<=parse(s)){$('msg').textContent='Конец должен быть позже начала.';return}S.name=$('name').value.trim()||'Жду парня';S.who=$('who').value.trim()||'парень';S.start=s;S.end=e;store();render();renderCard();$('sheet').classList.remove('open');first=false;setTimeout(runDailyPrompts,350)};
 $('hero').onclick=function(){mode=(mode+1)%4;render()};$('hero').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('hero').click()}};
+function burstHeart(target){var bounds=target.getBoundingClientRect(),heart=document.createElement('span');heart.className='heartBurst';heart.setAttribute('aria-hidden','true');heart.textContent='💛';heart.style.left=(bounds.left+bounds.width/2)+'px';heart.style.top=(bounds.top+bounds.height/2)+'px';document.body.appendChild(heart);heart.addEventListener('animationend',function(){heart.remove()},{once:true});setTimeout(function(){if(heart.isConnected)heart.remove()},1400);if(navigator.vibrate)try{navigator.vibrate([55,35,85])}catch(ignore){}}
+['sPassed','sDaysLeft'].forEach(function(id){var trigger=$(id);trigger.onclick=function(event){event.stopPropagation();burstHeart(trigger)};trigger.onkeydown=function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();burstHeart(trigger)}}});
 function dbOpen(){if(!window.indexedDB)return Promise.reject(new Error('Хранилище файлов недоступно в этом браузере.'));if(dbPromise)return dbPromise;dbPromise=new Promise(function(resolve,reject){var r=indexedDB.open('zhdu-parnya-media-v1',1);r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains('media'))r.result.createObjectStore('media',{keyPath:'id'})};r.onsuccess=function(){resolve(r.result)};r.onerror=function(){reject(r.error||new Error('Не удалось открыть хранилище.'))}});return dbPromise}
 function dbPut(item){return dbOpen().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('media','readwrite');tx.objectStore('media').put(item);tx.oncomplete=function(){resolve()};tx.onerror=function(){reject(tx.error||new Error('Не удалось сохранить файл.'))};tx.onabort=function(){reject(tx.error||new Error('Сохранение отменено.'))}})})}
 function dbGet(id){return dbOpen().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('media','readonly'),r=tx.objectStore('media').get(id);r.onsuccess=function(){resolve(r.result||null)};r.onerror=function(){reject(r.error)}})})}
@@ -766,6 +772,26 @@ function loadCapsuleImageElement(blob){
     img.src=url;
   });
 }
+function releaseCapsuleSceneImages(scenes){(scenes||[]).forEach(function(scene){if(scene.imageAsset&&scene.imageAsset.release)scene.imageAsset.release();scene.imageAsset=null})}
+function prepareCapsuleVideoScenes(days){
+  var scenes=[],skippedDates=[],loadedCount=0,totalPhotos=days.reduce(function(total,day){return total+calendarImageIds(day.entry).length},0),chain=Promise.resolve();
+  days.forEach(function(day){chain=chain.then(function(){
+    var ids=calendarImageIds(day.entry);
+    if(!ids.length){scenes.push({date:day.date,entry:day.entry,photoId:'',photoNumber:0,photoTotal:0});return}
+    var dayImages=[];
+    return ids.reduce(function(photoChain,id){return photoChain.then(function(){
+      loadedCount++;$('capsuleStatus').textContent='Подготавливаю фото '+loadedCount+' из '+totalPhotos+'…';
+      return capsuleWithTimeout(dbGet(id),15000,'Не удалось прочитать фото от '+formatDate(day.date)+'.').then(function(item){
+        if(!item||!item.blob)throw new Error('Вложение не найдено.');
+        return capsuleWithTimeout(loadCapsuleImage(item.blob),15000,'Не удалось открыть фото от '+formatDate(day.date)+'.');
+      }).then(function(loaded){if(!loaded||!loaded.image)throw new Error('Изображение повреждено.');dayImages.push({id:id,asset:loaded})}).catch(function(){skippedDates.push(day.date)});
+    })},Promise.resolve()).then(function(){
+      if(!dayImages.length){scenes.push({date:day.date,entry:day.entry,photoId:'',photoNumber:0,photoTotal:0});return}
+      dayImages.forEach(function(photo,index){scenes.push({date:day.date,entry:day.entry,photoId:photo.id,imageAsset:photo.asset,photoNumber:index+1,photoTotal:dayImages.length})});
+    });
+  })});
+  return chain.then(function(){return{scenes:scenes,skippedCount:skippedDates.length,skippedDates:skippedDates.filter(function(date,index){return skippedDates.indexOf(date)===index}),photoCount:scenes.filter(function(scene){return !!scene.photoId}).length}}).catch(function(error){releaseCapsuleSceneImages(scenes);throw error});
+}
 function drawCapsuleText(ctx,text,x,y,width,lineHeight,maxLines){var words=(text||'').split(/\s+/),lines=[],line='';words.forEach(function(word){if(!word)return;var next=line?line+' '+word:word;if(ctx.measureText(next).width>width&&line){lines.push(line);line=word}else line=next});if(line)lines.push(line);if(lines.length>maxLines){lines=lines.slice(0,maxLines);var last=lines[maxLines-1];while(last.length>3&&ctx.measureText(last+'…').width>width)last=last.slice(0,-1);lines[maxLines-1]=last+'…'}lines.forEach(function(value,i){ctx.fillText(value,x,y+i*lineHeight)})}
 function drawCapsuleSlide(ctx,canvas,scene,index,total,weekStart,weekEnd){
   var w=canvas.width,h=canvas.height,g=ctx.createLinearGradient(0,0,w,h);
@@ -780,20 +806,17 @@ function drawCapsuleSlide(ctx,canvas,scene,index,total,weekStart,weekEnd){
     ctx.fillStyle='rgba(243,239,226,.08)';ctx.fillRect(48,278,w-96,500);ctx.fillStyle='#e6bc61';ctx.font='92px sans-serif';ctx.fillText(scene.entry.audioId?'🎙':'✦',w/2,525);
     ctx.fillStyle='#f4eddb';ctx.font='26px sans-serif';ctx.fillText(scene.entry.audioId?'Голосовая открытка этого дня':'Запись из календаря',w/2,590);return Promise.resolve();
   }
-  return dbGet(imageId).then(function(item){
-    if(!item||!item.blob)throw new Error('Не найдено фото для '+formatDate(scene.date)+'. Открой запись в календаре и сохрани фото ещё раз.');
-    return loadCapsuleImage(item.blob).then(function(loaded){
-      if(!loaded||!loaded.image)throw new Error('Не удалось открыть фото от '+formatDate(scene.date)+'. Попробуй заново сохранить его в календаре.');
-      var img=loaded.image,boxX=54,boxY=284,boxW=w-108,boxH=488;
-      try{
-        var imageWidth=img.naturalWidth||img.width,imageHeight=img.naturalHeight||img.height;
-        if(!imageWidth||!imageHeight)throw new Error('Размер изображения равен нулю.');
-        var scale=Math.min(boxW/imageWidth,boxH/imageHeight),drawW=imageWidth*scale,drawH=imageHeight*scale;
-        ctx.fillStyle='#111';ctx.fillRect(48,278,w-96,500);ctx.save();ctx.beginPath();ctx.rect(boxX,boxY,boxW,boxH);ctx.clip();ctx.drawImage(img,boxX+(boxW-drawW)/2,boxY+(boxH-drawH)/2,drawW,drawH);ctx.restore();
-      }catch(error){try{ctx.restore()}catch(ignore){}throw new Error('Не удалось нарисовать фото от '+formatDate(scene.date)+'. Пересохрани это фото в календаре.')}
-      finally{if(loaded.release)loaded.release()}
-    });
-  });
+  var loaded=scene.imageAsset;scene.imageAsset=null;
+  if(!loaded||!loaded.image)return Promise.reject(new Error('Фото от '+formatDate(scene.date)+' не удалось подготовить.'));
+  var img=loaded.image,boxX=54,boxY=284,boxW=w-108,boxH=488,saved=false;
+  try{
+    var imageWidth=img.naturalWidth||img.width,imageHeight=img.naturalHeight||img.height;
+    if(!imageWidth||!imageHeight)throw new Error('Размер изображения равен нулю.');
+    var scale=Math.min(boxW/imageWidth,boxH/imageHeight),drawW=imageWidth*scale,drawH=imageHeight*scale;
+    ctx.fillStyle='#111';ctx.fillRect(48,278,w-96,500);ctx.save();saved=true;ctx.beginPath();ctx.rect(boxX,boxY,boxW,boxH);ctx.clip();ctx.drawImage(img,boxX+(boxW-drawW)/2,boxY+(boxH-drawH)/2,drawW,drawH);
+  }catch(error){throw new Error('Не удалось нарисовать фото от '+formatDate(scene.date)+'. Пересохрани его в календаре.')}
+  finally{try{if(saved)ctx.restore()}finally{if(loaded.release)loaded.release()}}
+  return Promise.resolve();
 }
 function capsuleBlobArrayBuffer(blob){if(blob.arrayBuffer)return blob.arrayBuffer();return new Promise(function(resolve,reject){var reader=new FileReader();reader.onload=function(){resolve(reader.result)};reader.onerror=function(){reject(reader.error||new Error('Не удалось прочитать аудиофайл.'))};reader.readAsArrayBuffer(blob)})}
 function decodeCapsuleAudio(context,blob){return capsuleBlobArrayBuffer(blob).then(function(bytes){return new Promise(function(resolve,reject){try{var result=context.decodeAudioData(bytes,resolve,reject);if(result&&typeof result.then==='function')result.then(resolve,reject)}catch(error){reject(error)}})})}
@@ -824,10 +847,9 @@ function recordCapsuleVideo(group,includeMusic){
   canvas.height=1280;
   var ctx=canvas.getContext('2d');
   if(!ctx)return Promise.reject(new Error('Не удалось создать холст для видео.'));
-  var scenes=capsuleVideoScenes(group.scenes);
-  if(!scenes.length)return Promise.reject(new Error('За эту неделю нет материалов для видео.'));
+  var scenes=[],preparedScenes=null,musicResult=null;
   var selectedTrack=(S.tracks||[]).find(function(track){return track.id===S.capsuleMusicTrackId});
-  var musicPromise=includeMusic&&selectedTrack?prepareCapsuleMusic(selectedTrack.id):Promise.resolve(null);
+  var musicPromise=(includeMusic&&selectedTrack?prepareCapsuleMusic(selectedTrack.id):Promise.resolve(null)).then(function(music){musicResult=music;return music});
 
   function drawNote(scene,index){
     return drawCapsuleSlide(ctx,canvas,scene,index,scenes.length,group.weekStart,group.weekEnd).then(function(){
@@ -855,7 +877,10 @@ function recordCapsuleVideo(group,includeMusic){
     if(stream)stream.getTracks().forEach(function(track){try{track.stop()}catch(ignore){}});
   }
 
-  return musicPromise.then(function(music){
+  return prepareCapsuleVideoScenes(group.scenes).then(function(prepared){
+    preparedScenes=prepared;scenes=prepared.scenes;
+    if(!scenes.length)throw new Error('За эту неделю нет материалов для видео.');
+    return musicPromise.then(function(music){
     if(!canvas.captureStream||!window.MediaRecorder){
       disposeMusic(music);
       throw new Error('Запись видео не поддерживается в этом Android WebView.');
@@ -894,6 +919,7 @@ function recordCapsuleVideo(group,includeMusic){
         [slideTimer,startTimer,watchdogTimer,sceneTimer,stopTimer].forEach(function(timer){if(timer)clearTimeout(timer)});
         stopTracks(stream);
         disposeMusic(music);
+        releaseCapsuleSceneImages(scenes);
       }
       function stopRecording(){if(recorder.state==='recording')recorder.stop()}
       function fail(error){
@@ -941,15 +967,40 @@ function recordCapsuleVideo(group,includeMusic){
         startTimer=setTimeout(function(){if(recorder.state==='recording')beginCapture();else if(!captureStarted)fail(new Error('Android не запустил запись видео. Попробуй ещё раз.'))},1200);
         watchdogTimer=setTimeout(function(){fail(new Error('Сборка остановилась на этом кадре. Оставь приложение открытым и попробуй снова.'))},(scenes.length*7000)+45000);
       }catch(error){cleanup();reject(new Error('Не удалось запустить запись видео.'))}
-    });
-  });
+    }).then(function(blob){return{blob:blob,photoCount:prepared.photoCount,skippedCount:prepared.skippedCount,skippedDates:prepared.skippedDates}});
+  }).catch(function(error){releaseCapsuleSceneImages(scenes);if(musicResult)disposeMusic(musicResult);throw error});
 }
 function revokeCapsuleUrls(){Object.keys(capsuleUrls).forEach(function(id){URL.revokeObjectURL(capsuleUrls[id])});capsuleUrls={}}
 function renderCapsuleMusicPicker(){var select=$('capsuleMusicSelect');if(!select)return;select.textContent='';var none=document.createElement('option');none.value='';none.textContent='Без музыки';select.appendChild(none);var found=false;(S.tracks||[]).forEach(function(track){var option=document.createElement('option');option.value=track.id;option.textContent=track.name;select.appendChild(option);if(track.id===S.capsuleMusicTrackId)found=true});if(!found&&S.capsuleMusicTrackId){S.capsuleMusicTrackId='';store()}select.value=S.capsuleMusicTrackId||''}
 function renderCapsuleWeekPicker(){var select=$('capsuleWeekSelect'),button=$('capsuleBuild');if(!select)return;var previous=select.value,weeks=capsuleWeekGroups().slice().reverse();select.textContent='';if(!weeks.length){var empty=document.createElement('option');empty.value='';empty.textContent='Нет завершённых недель с записями';select.appendChild(empty);select.value='';if(button)button.disabled=true;select.disabled=true;return}weeks.forEach(function(group){var option=document.createElement('option');option.value=group.weekStart;option.textContent='Неделя '+formatDate(group.weekStart)+' — '+formatDate(group.weekEnd)+' · '+group.scenes.length+' записей';select.appendChild(option)});select.value=weeks.some(function(group){return group.weekStart===previous})?previous:weeks[0].weekStart;select.disabled=!!capsuleRunning;if(button)button.disabled=!!capsuleRunning;var add=$('capsuleAddMusic');if(add)add.disabled=!!capsuleRunning}
 function renderCapsules(){renderCapsuleMusicPicker();renderCapsuleWeekPicker();var list=$('capsuleList');revokeCapsuleUrls();list.textContent='';var items=(S.capsules||[]).slice().sort(function(a,b){return b.weekStart.localeCompare(a.weekStart)});if(!items.length){var empty=document.createElement('p');empty.style.color='var(--dim)';empty.textContent=capsuleRunning?'Собираю выбранную недельную капсулу…':'Выбери завершённую неделю выше и собери для неё видео.';list.appendChild(empty)}items.forEach(function(item){var card=document.createElement('article'),title=document.createElement('h3'),meta=document.createElement('p'),video=document.createElement('video'),row=document.createElement('div'),download=document.createElement('button'),remove=document.createElement('button');card.className='capsuleCard';title.textContent='Неделя '+formatDate(item.weekStart)+' — '+formatDate(item.weekEnd);meta.className='capsuleMeta';meta.textContent=(item.entryCount||0)+' записей · '+(item.photoCount||0)+' фото · '+(item.musicName?'музыка: '+item.musicName:'без музыки');video.className='capsuleVideo';video.controls=true;video.playsInline=true;video.setAttribute('aria-label','Видео капсулы за неделю '+formatDate(item.weekStart));row.className='actionRow';download.type='button';download.className='b';download.textContent='Скачать видео';download.onclick=function(){var button=this;button.disabled=true;button.textContent='Сохраняю…';$('capsuleStatus').textContent='Подготавливаю видео к сохранению…';dbGet(item.mediaId).then(function(media){if(!media||!media.blob)throw new Error('Файл этой капсулы не найден. Пересобери её.');return downloadBlob(media.blob,'capsula-'+item.weekStart+'.webm')}).then(function(result){$('capsuleStatus').textContent=result&&result.nativeSaved?'Видео сохранено: «'+result.folder+'». Открой Галерею или Файлы.':'Скачивание видео началось. Проверь папку «Загрузки».'}).catch(function(error){$('capsuleStatus').textContent=error&&error.message?error.message:'Не удалось скачать видео.'}).then(function(){button.disabled=false;button.textContent='Скачать видео'})};remove.type='button';remove.className='b';remove.textContent='Удалить';remove.onclick=function(){if(!window.confirm('Удалить капсулу за эту неделю?'))return;dbDelete(item.mediaId).catch(function(){});S.capsules=S.capsules.filter(function(other){return other.id!==item.id});store();renderCapsules()};row.appendChild(download);row.appendChild(remove);card.appendChild(title);card.appendChild(meta);card.appendChild(video);card.appendChild(row);list.appendChild(card);dbGet(item.mediaId).then(function(media){if(media&&media.blob&&video.isConnected){var url=URL.createObjectURL(media.blob);capsuleUrls[item.id]=url;video.src=url}}).catch(function(){})})}
 $('capsuleMusicSelect').onchange=function(){S.capsuleMusicTrackId=this.value;store();$('capsuleStatus').textContent=this.value?'Музыка выбрана. Нажми «Собрать видео за эту неделю».':'Видео будет собрано без музыки.'};$('capsuleBuild').onclick=function(){var weekStart=$('capsuleWeekSelect').value;if(!weekStart){$('capsuleStatus').textContent='В календаре пока нет завершённых недель с записями.';return}generateMissingWeeklyCapsules(weekStart,true)};
-function generateMissingWeeklyCapsules(forceWeekStart,allowMusic){if(capsuleRunning){$('capsuleStatus').textContent='Уже собирается другая капсула. Дождись её завершения.';return}if($('adjM').classList.contains('open')||$('moodModal').classList.contains('open')||$('sheet').classList.contains('open')){if(!allowMusic)setTimeout(function(){generateMissingWeeklyCapsules(forceWeekStart,false)},2500);return}var group=capsuleGroups(forceWeekStart)[0];if(!group){if(forceWeekStart)$('capsuleStatus').textContent='Для этой недели пока нет записей календаря.';return}var selectedTrack=(S.tracks||[]).find(function(track){return track.id===S.capsuleMusicTrackId});if(S.capsuleMusicTrackId&&!selectedTrack){S.capsuleMusicTrackId='';store()}if(S.capsuleMusicTrackId&&!allowMusic){$('capsuleStatus').textContent='Материалы недели изменились. Собери эту неделю заново, чтобы обновить видео.';return}if(!window.MediaRecorder||!document.createElement('canvas').captureStream){$('capsuleStatus').textContent='Запись видео не поддерживается в этом Android WebView.';return}capsuleRunning=true;renderCapsuleWeekPicker();var slideCount=capsuleVideoScenes(group.scenes).length;$('capsuleStatus').textContent='Собираю '+slideCount+' кадров за '+formatDate(group.weekStart)+' — '+formatDate(group.weekEnd)+'… Не сворачивай приложение до завершения.';recordCapsuleVideo(group,!!(allowMusic&&selectedTrack)).then(function(blob){var id=newId();return dbPut({id:id,blob:blob,name:'capsula-'+group.weekStart+'.webm',type:blob.type||'video/webm'}).then(function(){var oldIds=S.capsules.filter(function(c){return c.weekStart===group.weekStart}).map(function(c){return c.mediaId});oldIds.forEach(function(oldId){if(oldId!==id)dbDelete(oldId).catch(function(){})});S.capsules=S.capsules.filter(function(c){return c.weekStart!==group.weekStart});var photoCount=group.scenes.reduce(function(count,scene){return count+calendarImageIds(scene.entry).length},0);S.capsules.push({id:id,mediaId:id,weekStart:group.weekStart,weekEnd:group.weekEnd,signature:capsuleSignature(group.scenes),entryCount:group.scenes.length,photoCount:photoCount,musicTrackId:selectedTrack&&allowMusic?selectedTrack.id:'',musicName:selectedTrack&&allowMusic?selectedTrack.name:'',createdAt:Date.now()});store();capsuleRunning=false;$('capsuleStatus').textContent='Капсула готова. Каждое фото показывается по пять секунд.';renderCapsules()})}).catch(function(error){capsuleRunning=false;$('capsuleStatus').textContent=error&&error.message?error.message:'Не удалось собрать капсулу.';renderCapsules()})}
+function generateMissingWeeklyCapsules(forceWeekStart,allowMusic){
+  if(capsuleRunning){$('capsuleStatus').textContent='Уже собирается другая капсула. Дождись её завершения.';return}
+  if($('adjM').classList.contains('open')||$('moodModal').classList.contains('open')||$('sheet').classList.contains('open')){if(!allowMusic)setTimeout(function(){generateMissingWeeklyCapsules(forceWeekStart,false)},2500);return}
+  var group=capsuleGroups(forceWeekStart)[0];
+  if(!group){if(forceWeekStart)$('capsuleStatus').textContent='Для этой недели пока нет записей календаря.';return}
+  var selectedTrack=(S.tracks||[]).find(function(track){return track.id===S.capsuleMusicTrackId});
+  if(S.capsuleMusicTrackId&&!selectedTrack){S.capsuleMusicTrackId='';store()}
+  if(S.capsuleMusicTrackId&&!allowMusic){$('capsuleStatus').textContent='Материалы недели изменились. Собери эту неделю заново, чтобы обновить видео.';return}
+  if(!window.MediaRecorder||!document.createElement('canvas').captureStream){$('capsuleStatus').textContent='Запись видео не поддерживается в этом Android WebView.';return}
+  capsuleRunning=true;renderCapsuleWeekPicker();
+  var slideCount=capsuleVideoScenes(group.scenes).length;
+  $('capsuleStatus').textContent='Подготавливаю '+slideCount+' кадров за '+formatDate(group.weekStart)+' — '+formatDate(group.weekEnd)+'…';
+  recordCapsuleVideo(group,!!(allowMusic&&selectedTrack)).then(function(generated){
+    var id=newId(),blob=generated.blob;
+    return dbPut({id:id,blob:blob,name:'capsula-'+group.weekStart+'.webm',type:blob.type||'video/webm'}).then(function(){
+      var oldIds=S.capsules.filter(function(c){return c.weekStart===group.weekStart}).map(function(c){return c.mediaId});
+      oldIds.forEach(function(oldId){if(oldId!==id)dbDelete(oldId).catch(function(){})});
+      S.capsules=S.capsules.filter(function(c){return c.weekStart!==group.weekStart});
+      S.capsules.push({id:id,mediaId:id,weekStart:group.weekStart,weekEnd:group.weekEnd,signature:capsuleSignature(group.scenes),entryCount:group.scenes.length,photoCount:generated.photoCount,musicTrackId:selectedTrack&&allowMusic?selectedTrack.id:'',musicName:selectedTrack&&allowMusic?selectedTrack.name:'',createdAt:Date.now()});
+      store();capsuleRunning=false;
+      $('capsuleStatus').textContent='Капсула готова. Каждое фото показывается по пять секунд.';
+      if(generated.skippedCount){$('capsuleStatus').textContent+=' Не удалось открыть '+generated.skippedCount+' '+plural(generated.skippedCount,['фото','фото','фото'])+' ('+generated.skippedDates.map(formatDate).join(', ')+'). Сохрани их заново в календаре.'}
+      renderCapsules();
+    });
+  }).catch(function(error){capsuleRunning=false;$('capsuleStatus').textContent=error&&error.message?error.message:'Не удалось собрать капсулу.';renderCapsules()});
+}
 function rootTab(id){var roots=['homeTab','calendarTab','musicTab','moreTab'];if(roots.indexOf(id)>=0)return id;for(var i=tabHistory.length-1;i>=0;i--)if(roots.indexOf(tabHistory[i])>=0)return tabHistory[i];return 'moreTab'}
 function activateTab(id,fromHistory){if(!id)return;if(currentTab!==id){if(!fromHistory)tabHistory.push(currentTab);currentTab=id}document.querySelectorAll('.tab').forEach(function(el){el.classList.toggle('active',el.id===id)});document.querySelectorAll('.tabs button').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-tab')===rootTab(id))});$('main').scrollTop=0;if(id==='calendarTab')renderCalendar();if(id==='musicTab')renderTracks();if(id==='historyTab')renderHistory();if(id==='achievementsTab')renderAchievements();if(id==='checklistTab'){if(!editingTaskId&&!$('taskDueInput').value)$('taskDueInput').value=S.end;renderChecklist()}if(id==='importantDatesTab')renderImportantDates();if(id==='archiveTab')renderCapsules();if(id==='futureLetterTab')renderLetter();if(id==='moodTab')renderMood();if(id==='bingoTab')renderBingo();if(id==='homeWidgetsTab')renderHomeWidgetSettings();if(id==='armyDictionaryTab')renderArmyDictionary();if(id==='dailyGuessTab')renderDailyGuess();if(id==='petTab')renderPet();if(id==='giftJournalTab'){$('journalTitle').value=S.journalTitle||'';$('journalDedication').value=S.journalDedication||''}}
 function goBack(){var target=tabHistory.pop();if(!target)target=rootTab(currentTab)==='moreTab'?'moreTab':'homeTab';activateTab(target,true)}
