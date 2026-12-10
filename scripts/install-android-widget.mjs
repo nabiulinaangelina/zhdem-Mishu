@@ -56,6 +56,7 @@ let manifest = fs.readFileSync(manifestPath, 'utf8');
 const permissions = [
   'android.permission.RECORD_AUDIO',
   'android.permission.MODIFY_AUDIO_SETTINGS',
+  'android.permission.VIBRATE',
 ];
 const missingPermissions = permissions
   .filter((permission) => !manifest.includes(`android:name="${permission}"`))
