@@ -967,7 +967,8 @@ function recordCapsuleVideo(group,includeMusic){
         startTimer=setTimeout(function(){if(recorder.state==='recording')beginCapture();else if(!captureStarted)fail(new Error('Android не запустил запись видео. Попробуй ещё раз.'))},1200);
         watchdogTimer=setTimeout(function(){fail(new Error('Сборка остановилась на этом кадре. Оставь приложение открытым и попробуй снова.'))},(scenes.length*7000)+45000);
       }catch(error){cleanup();reject(new Error('Не удалось запустить запись видео.'))}
-    }).then(function(blob){return{blob:blob,photoCount:prepared.photoCount,skippedCount:prepared.skippedCount,skippedDates:prepared.skippedDates}});
+      }).then(function(blob){return{blob:blob,photoCount:prepared.photoCount,skippedCount:prepared.skippedCount,skippedDates:prepared.skippedDates}});
+    });
   }).catch(function(error){releaseCapsuleSceneImages(scenes);if(musicResult)disposeMusic(musicResult);throw error});
 }
 function revokeCapsuleUrls(){Object.keys(capsuleUrls).forEach(function(id){URL.revokeObjectURL(capsuleUrls[id])});capsuleUrls={}}
