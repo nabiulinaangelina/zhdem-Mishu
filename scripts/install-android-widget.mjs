@@ -19,7 +19,7 @@ if (!fs.existsSync(path.join(app, 'AndroidManifest.xml'))) {
 }
 
 fs.mkdirSync(javaDir, { recursive: true });
-for (const file of ['CountdownWidgetPlugin.java', 'CountdownWidgetProvider.java', 'MediaExportPlugin.java']) {
+for (const file of ['CountdownWidgetPlugin.java', 'CountdownWidgetProvider.java', 'MediaExportPlugin.java', 'PhoneHapticsPlugin.java']) {
   fs.copyFileSync(path.join(root, 'android-widget', file), path.join(javaDir, file));
 }
 
@@ -45,7 +45,17 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(CountdownWidgetPlugin.class);
         registerPlugin(MediaExportPlugin.class);
+        registerPlugin(PhoneHapticsPlugin.class);
         super.onCreate(savedInstanceState);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (getBridge() != null) {
+            getBridge().triggerJSEvent("nativeBackButton", "window");
+            return;
+        }
+        super.onBackPressed();
     }
 }
 `;
