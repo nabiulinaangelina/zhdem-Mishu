@@ -13,6 +13,27 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "PhoneHaptics")
 public class PhoneHapticsPlugin extends Plugin {
     @PluginMethod
+    public void tap(PluginCall call) {
+        try {
+            Vibrator vibrator = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+            if (vibrator == null || !vibrator.hasVibrator()) {
+                call.reject("Вибрация на этом устройстве недоступна.");
+                return;
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                vibrator.vibrate(VibrationEffect.createOneShot(35, VibrationEffect.DEFAULT_AMPLITUDE));
+            } else {
+                //noinspection deprecation
+                vibrator.vibrate(35);
+            }
+            call.resolve();
+        } catch (Exception error) {
+            call.reject("Не удалось включить вибрацию.", error);
+        }
+    }
+
+    @PluginMethod
     public void pulse(PluginCall call) {
         try {
             Vibrator vibrator = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
